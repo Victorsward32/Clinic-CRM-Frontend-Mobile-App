@@ -36,23 +36,20 @@ function Dashboard() {
                         <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
                         <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
                         <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
+                          </View>
+
+                           <Text style={styles.title}>Appointment Queue</Text>
+                    <View style={styles.summary_container}>
                         <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
                         <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
                         <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
                         <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
-                        <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
-                        <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
-                        <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
-                        <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
-                        <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
-                        <UserList title={"Sumit Jadhav"} subtitle={"+91-9029118331"} image="" />
-                    </View>
+                          </View>
                 </ScrollView>
 
 
             </View>
 
-            <FloatingButton onPress={() => console.log("Add new")} />
 
 
         </SafeAreaProvider>

@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   secondary: {
     backgroundColor: "#F1F5F9",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: "#cfd9e7ff",
   },
 
   disabled: {

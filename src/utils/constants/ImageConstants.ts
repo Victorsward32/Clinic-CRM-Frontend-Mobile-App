@@ -9,6 +9,7 @@ export const IMAGES = {
     Patient:require('../../assets/icons/group/groupIcon.png'),
     Queue:require('../../assets/icons/menue/menuIcon.png'),
     Visit:require('../../assets/icons/calender/calenderIcon.png'),
-    Setting:require('../../assets/icons/settings/settingsIcon.png')
+    Setting:require('../../assets/icons/settings/settingsIcon.png'),
+    search:require('../../assets/icons/search/searchIcon.png')
 
 }
