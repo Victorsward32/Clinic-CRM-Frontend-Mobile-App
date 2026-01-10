@@ -1,55 +1,85 @@
 import React from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Image } from "react-native";
 
-interface DashBoardCardProps {
+interface DashboardCardProps {
   title: string;
-  count: string;
-  image?: string;
+  value: string | number;
+  icon?: any; // require(...) or { uri }
+  accentColor?: string;
 }
 
-const DashBoardCard: React.FC<DashBoardCardProps> = ({
+const DashboardCard: React.FC<DashboardCardProps> = ({
   title,
-  count,
-  image,
+  value,
+  icon,
+  accentColor = "#2563EB", 
 }) => {
   return (
     <View style={styles.card}>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.count}>{count}</Text>
-      {/* {image && <Image style={styles.image} source={image}/>} */}
+      <View style={styles.topRow}>
+        <Text style={styles.title}>{title}</Text>
+        {icon && (
+          <View style={[styles.iconWrapper, { backgroundColor: accentColor + "15" }]}>
+            <Image source={icon} style={[styles.icon, { tintColor: accentColor }]} />
+          </View>
+        )}
+      </View>
+
+      <Text style={[styles.value, { color: accentColor }]}>
+        {value}
+      </Text>
     </View>
   );
 };
 
-export default DashBoardCard;
+export default DashboardCard;
 const styles = StyleSheet.create({
   card: {
-    flexBasis: "48%",        // 2 cards per row
-    backgroundColor: "#fff",
-    borderRadius: 16,
+    flexBasis: "48%",            // 2 cards per row
+    backgroundColor: "#FFFFFF",
+    borderRadius: 18,
     padding: 16,
+    marginVertical: 8,
+
     borderWidth: 1,
     borderColor: "#E5E7EB",
-    minHeight: 110,          // consistent card height
-    marginTop:10,
-    marginBottom:10
+
+    shadowColor: "#000",
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
+  },
+
+  topRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
 
   title: {
     fontSize: 14,
     color: "#6B7280",
-    marginBottom: 8,
+    fontWeight: "500",
   },
 
-  count: {
-    fontSize: 24,
-    fontWeight: "600",
-    color: "#111827",
+  value: {
+    fontSize: 28,
+    fontWeight: "700",
+    marginTop: 12,
   },
 
-  image: {
-    marginTop: 8,
-    height:24,
-    width:24
+  iconWrapper: {
+    height: 36,
+    width: 36,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  icon: {
+    height: 20,
+    width: 20,
   },
 });
+

@@ -11,9 +11,13 @@ import { IMAGES } from "../../utils/constants/ImageConstants";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import UserList from "../../components/userList/UserList";
 import Button from "../../components/button/Button";
+import DatePickerInput from "../../components/datePicker/DatePickerInput";
+import PrescriptionInput from "../../components/prescriptionInput/PrescriptionInput";
+import PatientDetails from "../../layouts/visit/PatientDetails";
+import VisitInformation, { VisitData } from "../../layouts/visit/VisitInformation";
 
 const VisitScreen: React.FC = () => {
-  const [symptoms, setSymptoms] = useState("");
+  const [visitData, setVisitData] = useState<VisitData | null>(null);
 
   return (
     <SafeAreaProvider style={{ flex: 1 }}>
@@ -26,63 +30,22 @@ const VisitScreen: React.FC = () => {
         style={styles.content_container}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.title}>Patient Details</Text>
+        <PatientDetails/>
+        <VisitInformation onChange={setVisitData} />
+       </ScrollView>
+      <View style={styles.button_container}>
+        <Button
+          title="save"
+          variant="secondary"
+          onPress={() => { }}
 
-        <UserList
-          title="Sumit Jadhav"
-          subtitle="ID: 695d8876635a0da3395e8a81"
         />
-
-        <Text style={styles.title}>Visit Information</Text>
-
-        <View style={styles.fieldContainer}>
-          <Text style={styles.subtitle}>Symptoms</Text>
-          <TextInput
-            style={styles.input}
-            multiline
-            numberOfLines={4}
-            maxLength={200}
-            placeholder="Enter patient symptoms..."
-            value={symptoms}
-            onChangeText={setSymptoms}
-            textAlignVertical="top"
-          />
-          <Text style={styles.subtitle}>Diagonose</Text>
-          <TextInput
-            style={styles.input}
-            multiline
-            numberOfLines={4}
-            maxLength={200}
-            placeholder="Enter patient symptoms..."
-            value={symptoms}
-            onChangeText={setSymptoms}
-            textAlignVertical="top"
-          />
-          <Text style={styles.subtitle}>Prescription</Text>
-          <TextInput
-            style={styles.input}
-            multiline
-            numberOfLines={4}
-            maxLength={200}
-            placeholder="Enter patient symptoms..."
-            value={symptoms}
-            onChangeText={setSymptoms}
-            textAlignVertical="top"
-          />
-
-         
-        </View>
-      </ScrollView>
-       <View style={styles.button_container}>
-            <Button 
-            title="save"
-            variant="secondary"
-            />
-            <Button 
-            title="Complete Visit"
-            style={{flex:1, marginStart:20,}}
-            />
-          </View>
+        <Button
+          title="Complete Visit"
+          onPress={() => { }}
+          style={{ flex: 1, marginStart: 20, }}
+        />
+      </View>
     </SafeAreaProvider>
   );
 };
@@ -115,9 +78,9 @@ const styles = StyleSheet.create({
     minHeight: 100,
     fontSize: 14,
   },
-  button_container:{
-    flexDirection:'row',
-    justifyContent:'space-between',
-    paddingVertical:20
+  button_container: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 20
   }
 });

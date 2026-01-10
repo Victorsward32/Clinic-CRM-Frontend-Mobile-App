@@ -4,17 +4,19 @@ import {
   StyleSheet,
   ViewStyle,
   Text,
+  Image,
+  ImageSourcePropType,
 } from "react-native";
 
 interface FloatingButtonProps {
   onPress: () => void;
-  icon?: string; // "+"
+  image?: ImageSourcePropType; 
   style?: ViewStyle;
 }
 
 const FloatingButton: React.FC<FloatingButtonProps> = ({
   onPress,
-  icon = "+",
+  image,
   style,
 }) => {
   return (
@@ -23,7 +25,9 @@ const FloatingButton: React.FC<FloatingButtonProps> = ({
       onPress={onPress}
       style={[styles.fab, style]}
     >
-      <Text style={styles.icon}>{icon}</Text>
+      {/* <Text style={styles.icon}>{icon}</Text>
+       */}
+       <Image source={image} style={styles.icon} />
     </TouchableOpacity>
   );
 };
@@ -34,9 +38,9 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 20,
     bottom: 24,
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 60,
+    height: 60,
+    borderRadius: 100,
     backgroundColor: "#2463EB",
     justifyContent: "center",
     alignItems: "center",
@@ -47,9 +51,9 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
   },
   icon: {
-    fontSize: 28,
-    color: "#fff",
-    fontWeight: "600",
+   height:24,
+   width:24,
+   tintColor:'white',
     marginTop: -2,
   },
 });

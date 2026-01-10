@@ -1,59 +1,87 @@
-import React  from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import React from "react";
+import {
+  Image,
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+} from "react-native";
 import { IMAGES } from "../../utils/constants/ImageConstants";
 
-interface UserListProps{
-image:string,
-title:string,
-subtitle:string
+interface UserListProps {
+  image?: any;
+  title: string;
+  subtitle: string | number;
+  onPress?: () => void;
 }
 
 const UserList: React.FC<UserListProps> = ({
-    image,
-    title,
-    subtitle
-}) =>{
-return(
-    <View style={styles.list}>
-        <Image source={IMAGES.Profile} />
-        <View style={styles.content}>
-            <Text style={styles.title}>{title}</Text>
-            <Text style={styles.subtitle}>{subtitle}</Text>
+  image = IMAGES.Profile,
+  title,
+  subtitle,
+  onPress,
+}) => {
+  return (
+    <TouchableOpacity
+      activeOpacity={0.85}
+      onPress={onPress}
+      style={styles.container}
+    >
+      <Image source={image || IMAGES.profilePicture} style={styles.avatar} />
 
-        </View>
-    </View>
-)
-}
+      <View style={styles.content}>
+        <Text style={styles.title} numberOfLines={1}>
+          {title}
+        </Text>
+        <Text style={styles.subtitle} numberOfLines={1}>
+          {subtitle}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+};
 
 export default UserList;
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    marginBottom: 12,
+    borderRadius: 14,
+    backgroundColor: "#FFFFFF",
 
-const styles=StyleSheet.create({
-list:{
-    height:60,
-    borderWidth:0.4,
-    marginBottom:10,
-    flexDirection:'row',
-    justifyContent:'flex-start',
-    alignItems:'center',
-    paddingHorizontal:20,
-    borderRadius:12,
-     borderColor: "#E5E7EB",
-     backgroundColor: "#fff",
+    // subtle depth
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 2,
+  },
 
-},
-content:{
-    paddingHorizontal:20,
-},
-title:{
+  avatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: "#E5E7EB",
+  },
+
+  content: {
+    marginLeft: 14,
+    flex: 1,
+  },
+
+  title: {
     fontSize: 16,
     fontWeight: "600",
     color: "#111827",
-},
-subtitle:{
-    fontSize: 14,
-    fontWeight: "600",
+  },
+
+  subtitle: {
+    marginTop: 2,
+    fontSize: 13,
+    fontWeight: "500",
     color: "#6B7280",
-}
-
-
-})
+  },
+});

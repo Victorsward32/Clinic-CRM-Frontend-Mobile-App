@@ -5,28 +5,28 @@ import Dashboard from '../screens/dashboard/DashBoard'
 import PatientScreen from '../screens/patient/PatientScreen'
 import QueueScreen from '../screens/queue/QueueScreen'
 import VisitScreen from '../screens/visit/VisitScreen'
-import SettingScreen from '../screens/Settings/SettingScreen'
 import { IMAGES } from '../utils/constants/ImageConstants'
+import ProfileScreen from '../screens/Profile/ProfileScreen'
 
 export type TabParamsList ={
     Dashboard:undefined,
     Patient:undefined,
     Queue:undefined,
-    Settings:undefined,
+    Profile:undefined,
     Visits:undefined
 
 }
 
 const Tab=createBottomTabNavigator<TabParamsList>();
 
-const TabNavigation = () => {
+const TabNavigation = () => { 
 
   return (
     <Tab.Navigator screenOptions={({route})=>({
         headerShown:false,
         tabBarStyle:{
-            height:64,
-            paddingBottom:8
+            height:65,
+
         },
         tabBarActiveTintColor:'#0D121C',
         tabBarInactiveTintColor:'#4D6699',
@@ -37,7 +37,7 @@ const TabNavigation = () => {
                 Patient:IMAGES.Patient,
                 Queue:IMAGES.Queue,
                 Visits:IMAGES.Visit,
-                Settings:IMAGES.Setting
+                Profile:IMAGES.Profile
             }
 
             return (
@@ -54,11 +54,11 @@ const TabNavigation = () => {
 
         }
     })}  >
-       <Tab.Screen name='Dashboard' component={Dashboard}/>
+       <Tab.Screen name='Dashboard' component={Dashboard} />
        <Tab.Screen name='Patient' component={PatientScreen}/> 
        <Tab.Screen name='Queue' component={QueueScreen}/> 
        <Tab.Screen name='Visits' component={VisitScreen}/> 
-       <Tab.Screen name='Settings' component={SettingScreen}/> 
+       <Tab.Screen name='Profile' component={ProfileScreen}/> 
 
 
     </Tab.Navigator>
